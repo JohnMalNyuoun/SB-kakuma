@@ -48,7 +48,7 @@ describe("loadConfig", () => {
     expect(config.JWT_ACCESS_TOKEN_TTL_SECONDS).toBe(600);
   });
 
-  it("requires a 32-byte Platform Admin MFA encryption key in production", () => {
+  it("allows production authentication without Platform Admin MFA configured", () => {
     expect(() =>
       loadConfig({
         NODE_ENV: "production",
@@ -56,7 +56,7 @@ describe("loadConfig", () => {
         JWT_SIGNING_SECRET: testSigningSecret,
         MONGODB_URI: "mongodb://127.0.0.1:27017/SkillBridge2"
       })
-    ).toThrow(/PLATFORM_ADMIN_MFA_ENCRYPTION_KEY/);
+    ).not.toThrow();
 
     expect(() =>
       loadConfig({

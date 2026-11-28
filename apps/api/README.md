@@ -40,8 +40,9 @@ from the API directory:
 
 This deploys one service containing both the API and the built frontend.
 Set `NODE_ENV=production` in the Render environment. Production also requires
-`AUTHENTICATION_ENABLED=true` and a valid
-`PLATFORM_ADMIN_MFA_ENCRYPTION_KEY`.
+`AUTHENTICATION_ENABLED=true`. `PLATFORM_ADMIN_MFA_ENCRYPTION_KEY` is only
+needed for Platform Admin MFA; if it is omitted, Platform Admin login and MFA
+verification remain unavailable while other authenticated roles can sign in.
 
 The API listens on `PORT` (default `3000`). MongoDB connection failures are
 logged and retried. Liveness remains available while the service starts, but

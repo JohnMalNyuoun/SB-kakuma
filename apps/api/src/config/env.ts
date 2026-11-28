@@ -162,19 +162,6 @@ const environmentSchema = z.object({
     });
   }
 
-  if (
-    config.NODE_ENV === "production" &&
-    config.AUTHENTICATION_ENABLED &&
-    !config.PLATFORM_ADMIN_MFA_ENCRYPTION_KEY
-  ) {
-    context.addIssue({
-      code: "custom",
-      path: ["PLATFORM_ADMIN_MFA_ENCRYPTION_KEY"],
-      message:
-        "is required when authentication is enabled in production."
-    });
-  }
-
   if (config.DEMO_MODE) {
     if (config.NODE_ENV !== "demo") {
       context.addIssue({
