@@ -1,12 +1,15 @@
 import "dotenv/config";
 import { createApp } from "./app.js";
-import { loadConfig } from "./config/env.js";
+import {
+  ConfigurationError,
+  getDatabaseConnectionConfig,
+  loadConfig
+} from "./config/env.js";
 import { createJwtSigningConfiguration } from "./config/jwt.js";
 import { createLogger } from "./logging/logger.js";
 import { createAccessTokenService } from "./modules/identity/services/access-token.service.js";
 import { createAccessTokenVerifier } from "./modules/identity/services/access-token-verification.service.js";
 import { createPlatformAdminMfaService } from "./modules/identity/services/platform-admin-mfa.service.js";
-import { getDatabaseConnectionConfig } from "./config/env.js";
 import {
   connectToDatabase,
   disconnectFromDatabase,
@@ -285,7 +288,14 @@ const startupLogger = createLogger(process.env.NODE_ENV);
 
 if (process.env.NODE_ENV !== "test") {
   startServer().catch((error: unknown) => {
-    startupLogger.fatal({ err: error }, "SkillBridge API startup failed.");
+    if (error instanceof ConfigurationError) {
+      startupLogger.fatal(
+        { configurationError: error.message },
+        "SkillBridge API startup failed."
+      );
+    } else {
+      startupLogger.fatal({ err: error }, "SkillBridge API startup failed.");
+    }
     process.exitCode = 1;
   });
 }
