@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "scripts/demo-seed.ts",
+    "scripts/create-demo-account.ts",
+    "scripts/verify-demo-transactions.ts"
+  ]
+}

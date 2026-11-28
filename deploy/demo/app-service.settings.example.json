@@ -1,0 +1,28 @@
+{
+  "apiAppService": {
+    "runtime": "NODE|22-lts",
+    "startupCommand": "npm run start --workspace apps/api",
+    "appSettings": {
+      "NODE_ENV": "demo",
+      "DEMO_MODE": "true",
+      "DEMO_DATABASE_NAME": "skillbridge2_demo",
+      "DEMO_MONGODB_URI": "<set as a protected App Service secret>",
+      "DEMO_WEB_APP_ORIGIN": "<https://your-demo-web-app.azurewebsites.net>",
+      "AUTHENTICATION_ENABLED": "true",
+      "DEMO_JWT_SIGNING_SECRET": "<set as a separate protected App Service secret>",
+      "JWT_ISSUER": "<https://your-demo-api.azurewebsites.net>",
+      "CORS_ORIGIN": "<https://your-demo-web-app.azurewebsites.net>"
+    }
+  },
+  "webAppService": {
+    "runtime": "NODE|22-lts",
+    "startupCommand": "npm start",
+    "appSettings": {
+      "NODE_ENV": "production"
+    },
+    "buildEnvironment": {
+      "VITE_DEMO_MODE": "true",
+      "VITE_API_BASE_URL": "<https://your-demo-api.azurewebsites.net/api/v1>"
+    }
+  }
+}
