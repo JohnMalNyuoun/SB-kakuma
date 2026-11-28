@@ -27,8 +27,8 @@ npm run test --workspace=api
 npm run build --workspace=api
 ```
 
-The API build compiles its `@skillbridge/shared` workspace dependency first,
-so the emitted API can resolve the shared package at runtime.
+The API build compiles `@skillbridge/shared` and the web workspace first, so
+the emitted API can resolve the shared package and serve the frontend at `/`.
 
 The API listens on `PORT` (default `3000`). MongoDB connection failures are
 logged and retried. Liveness remains available while the service starts, but
