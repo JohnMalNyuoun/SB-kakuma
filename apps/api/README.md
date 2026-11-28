@@ -31,10 +31,12 @@ The API build compiles `@skillbridge/shared` and the web workspace first. When
 the frontend bundle is present, the API serves it at `/` and supports
 client-side routes such as `/login` and `/dashboard`.
 
-For Render, set the service root directory to the repository root so npm
-installs dependencies for every workspace. Use
-`npm ci --include=dev && npm run build --workspace=api` as the build command
-and `npm run start --workspace=api` as the start command.
+For Render, set the service root directory to `apps/api`. Install from the
+monorepo root so all workspace dependencies are available, then build and start
+from the API directory:
+
+- Build: `npm --prefix ../.. ci --include=dev && npm run build`
+- Start: `npm start`
 
 This deploys one service containing both the API and the built frontend.
 
