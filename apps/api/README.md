@@ -39,6 +39,9 @@ from the API directory:
 - Start: `npm start`
 
 This deploys one service containing both the API and the built frontend.
+Set `NODE_ENV=production` in the Render environment. Production also requires
+`AUTHENTICATION_ENABLED=true` and a valid
+`PLATFORM_ADMIN_MFA_ENCRYPTION_KEY`.
 
 The API listens on `PORT` (default `3000`). MongoDB connection failures are
 logged and retried. Liveness remains available while the service starts, but

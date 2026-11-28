@@ -10,7 +10,8 @@ const isLocalApiBaseUrl =
     configuredApiBaseUrl
   );
 const API_BASE_URL =
-  import.meta.env.PROD && (!configuredApiBaseUrl || isLocalApiBaseUrl)
+  import.meta.env.MODE === "production" &&
+  (!configuredApiBaseUrl || isLocalApiBaseUrl)
     ? "/api/v1"
     : configuredApiBaseUrl ?? "http://localhost:3000/api/v1";
 const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
