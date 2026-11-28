@@ -27,26 +27,24 @@ npm run test --workspace=api
 npm run build --workspace=api
 ```
 
-The API build compiles `@skillbridge/shared` first so the emitted API can
-resolve that runtime dependency. It does not build the web workspace.
+The API build compiles `@skillbridge/shared` and the web workspace first. When
+the frontend bundle is present, the API serves it at `/` and supports
+client-side routes such as `/login` and `/dashboard`.
 
 For Render, set the service root directory to the repository root so npm
 installs dependencies for every workspace. Use
 `npm ci --include=dev && npm run build --workspace=api` as the build command
 and `npm run start --workspace=api` as the start command.
 
-This deploys the API only. It will serve the frontend at `/` only if a web
-build is present; otherwise, use the API health routes to verify the service.
+This deploys one service containing both the API and the built frontend.
 
 The API listens on `PORT` (default `3000`). MongoDB connection failures are
 logged and retried. Liveness remains available while the service starts, but
 readiness returns `503` until MongoDB is connected and the declared account,
 institution, and membership indexes have been created successfully.
 
-After the web workspace is built, the API serves the frontend at `/` and
-supports client-side routes such as `/login` and `/dashboard`. API endpoints
-remain under `/api/v1`. The web development server can still be used separately
-for hot reloading.
+API endpoints remain under `/api/v1`. The web development server can still be
+used separately for hot reloading.
 
 ## Health checks
 
