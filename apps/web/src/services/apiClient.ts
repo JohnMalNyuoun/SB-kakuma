@@ -3,9 +3,16 @@ import type {
   ApiErrorCode
 } from "@skillbridge/shared";
 
-const API_BASE_URL = import.meta.env.PROD
-  ? "/api/v1"
-  : import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000/api/v1";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const isLocalApiBaseUrl =
+  configuredApiBaseUrl !== undefined &&
+  /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/i.test(
+    configuredApiBaseUrl
+  );
+const API_BASE_URL =
+  import.meta.env.PROD && (!configuredApiBaseUrl || isLocalApiBaseUrl)
+    ? "/api/v1"
+    : configuredApiBaseUrl ?? "http://localhost:3000/api/v1";
 const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 let demoApiCheck: Promise<void> | undefined;
